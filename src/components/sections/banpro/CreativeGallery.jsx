@@ -24,15 +24,15 @@ export default function CreativeGallery() {
   useReveal(root, () => {
     const cards = gsap.utils.toArray('.bp-gallery-card');
     if (!cards.length) return;
-    gsap.set(cards, { y: 28, autoAlpha: 0 });
+    gsap.set(cards, { y: 12, autoAlpha: 0 });
     ScrollTrigger.batch(cards, {
       start: 'top 90%',
       once: true,
       onEnter: batch => gsap.to(batch, {
         y: 0,
         autoAlpha: 1,
-        duration: 0.75,
-        stagger: 0.055,
+        duration: 0.65,
+        stagger: 0.04,
         ease: 'power3.out',
         overwrite: true,
       }),
@@ -88,7 +88,7 @@ export default function CreativeGallery() {
     <section className="bp-gallery bp-section" id="bp-creative-gallery" ref={root} aria-labelledby="bp-gallery-title">
       <div className="bp-section-head bp-wrap bp-section-head--split">
         <div>
-          <p className="bp-eyebrow">( Creative campaigns )</p>
+          <p className="bp-eyebrow">Creative campaigns</p>
           <h2 className="bp-section-title" id="bp-gallery-title">Ideas turned<br /><em>into visuals.</em></h2>
         </div>
         <p className="bp-section-note">Campaign artwork and promotional content, shown as supplied. Select any image to view it in full.</p>
@@ -108,7 +108,7 @@ export default function CreativeGallery() {
             </button>
           ))}
         </div>
-        <span className="bp-gallery-count">{String(visible.length).padStart(2, '0')} VISUALS</span>
+        <span className="bp-gallery-count">{String(visible.length).padStart(2, '0')} visuals</span>
       </div>
 
       <div className="bp-masonry bp-wrap">
@@ -127,7 +127,7 @@ export default function CreativeGallery() {
                 <span className="bp-gallery-image" style={{ aspectRatio: item.aspectRatio }}>
                   <img
                     src={item.image}
-                    alt={item.alt}
+                    alt={item.alt.replace(/Banbpro/gi, 'Banpro')}
                     loading="lazy"
                     decoding="async"
                     onLoad={() => ScrollTrigger.refresh()}
@@ -152,7 +152,7 @@ export default function CreativeGallery() {
               <button className="bp-modal-close" ref={closeButton} type="button" onClick={() => setActiveIndex(null)} aria-label="Close image preview"><X /></button>
             </div>
             <div className="bp-lightbox-stage">
-              {activeItem.image && <img src={activeItem.image} alt={activeItem.alt} decoding="async" />}
+              {activeItem.image && <img src={activeItem.image} alt={activeItem.alt.replace(/Banbpro/gi, 'Banpro')} decoding="async" />}
               <button className="bp-lightbox-nav bp-lightbox-nav--prev" type="button" onClick={() => setActiveIndex(i => (i - 1 + visible.length) % visible.length)} aria-label="Previous image"><ArrowLeft /></button>
               <button className="bp-lightbox-nav bp-lightbox-nav--next" type="button" onClick={() => setActiveIndex(i => (i + 1) % visible.length)} aria-label="Next image"><ArrowRight /></button>
             </div>

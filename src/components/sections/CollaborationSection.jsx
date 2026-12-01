@@ -104,7 +104,7 @@ export default function CollaborationSection() {
                             decoding="async"
                             onLoad={() => ScrollTrigger.refresh()}
                         />
-                        <span className="collab-image-cta" aria-hidden="true">Explore collaboration <ArrowUpRight size={17} /></span>
+                       
                     </div>
                 </Link>
 
@@ -118,9 +118,7 @@ export default function CollaborationSection() {
                         <span className="collab-partners-x" aria-hidden="true">×</span>
                         <img className="collab-logo collab-logo-social" src={social365Logo} alt="social365" />
                     </div>
-                    <Link className="collab-explore-link" ref={cta} to="/work/banpro">
-                        <span>Explore collaboration</span><ArrowUpRight size={17} aria-hidden="true" />
-                    </Link>
+               
                 </div>
             </div>
         </section>

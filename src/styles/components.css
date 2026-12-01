@@ -2752,3 +2752,87 @@ main:has(.cta)+.footer {
         padding-left: var(--hx-pad);
     }
 }
+
+/* ---------- Fixed quick actions ---------- */
+.floating-actions {
+    position: fixed;
+    right: clamp(16px, 2.2vw, 28px);
+    bottom: clamp(16px, 2.2vw, 28px);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.floating-whatsapp,
+.floating-back-top {
+    pointer-events: auto;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 28px rgba(18, 21, 33, 0.24);
+}
+
+.floating-whatsapp {
+    color: #fff;
+    background: #25D366;
+    transition: background 0.25s;
+    transition: all 0.3s;
+}
+
+.floating-whatsapp:hover {
+    background: #1ebe5b;
+    transform: translateY(-5px);
+}
+
+.floating-back-top {
+    position: relative;
+    color: var(--paper);
+    background: var(--ink);
+    cursor: pointer;
+    transition: background 0.25s, transform 0.25s var(--hx-ease);
+}
+
+.floating-back-top:hover {
+    background: var(--s365-navy);
+    transform: translateY(-5px) scale(1.08);
+}
+
+.floating-back-top:focus-visible,
+.floating-whatsapp:focus-visible {
+    outline: 3px solid var(--acid);
+    outline-offset: 3px;
+}
+
+.floating-progress-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.floating-back-top svg:not(.floating-progress-ring) {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 720px) {
+    .floating-actions {
+        right: 14px;
+        bottom: 14px;
+        gap: 8px;
+    }
+
+    .floating-whatsapp,
+    .floating-back-top {
+        width: 48px;
+        height: 48px;
+    }
+}
