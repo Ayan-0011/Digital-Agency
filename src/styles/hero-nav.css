@@ -226,15 +226,13 @@ body.has-hero main {
   position: absolute;
   inset: -18% 0 0; /* extra height above so the scroll parallax never exposes the black base */
   z-index: -2;
-  background:
-    radial-gradient(40% 35% at 82% 10%, rgba(255, 255, 255, 0.32), transparent 65%),   /* softer highlight (was a hard white spotlight behind the kicker) */
-    radial-gradient(50% 55% at 30% 62%, rgba(102, 230, 238, 0.95), transparent 70%),   /* light glow behind "social" */
-    radial-gradient(75% 40% at 0% 100%, rgba(4, 40, 84, 0.8), transparent 70%),        /* dark corner behind the tagline */
-    radial-gradient(60% 40% at 100% 100%, rgba(4, 36, 92, 0.85), transparent 70%),     /* dark corner behind the badge */
-    linear-gradient(135deg, #0aa5c0, #12bfd3 45%, #084f8a);
+  background-image: url('../assets/images/bg%20logo.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-/* fine film grain: removes the flat "plastic gradient" look */
+/* fine film grain: removes the flat "plastic gradient" look */ 
 .hx-bg::after {
   content: '';
   position: absolute;
