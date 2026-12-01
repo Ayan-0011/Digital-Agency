@@ -5,7 +5,7 @@ export const brand = {
   heroWord: 'social365',
   tagline: 'Turning Brands Into Experiences.',
   philosophy: 'Strategy. Creativity. Impact.',
-  positioning: 'Digital Marketing & Creative Agency',
+  positioning: 'Digital Culture Creative Impact',
   description:
     'social365 is a digital marketing and creative agency. Strategy. Creativity. Impact. Turning Brands Into Experiences.',
   email: 'social365.work@gmail.com',
