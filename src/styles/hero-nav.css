@@ -224,10 +224,10 @@ body.has-hero main {
    the DARK corners sit behind the white text (tagline bottom-left, badge bottom-right). */
 .hx-bg {
   position: absolute;
-  inset: -18% 0 0; /* extra height above so the scroll parallax never exposes the black base */
+  inset: 0;
   z-index: -2;
   background-image: url('../assets/images/bg%20logo.jpeg');
-  background-size: cover;
+  background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
 }
@@ -448,13 +448,33 @@ html.has-cursor select {
     grid-row: 3;
   }
 
+  .hx-stage {
+    justify-content: center;
+    align-items: center;
+  }
+  .hx-grad{
+    padding: 1px;
+  }
+
+  .hx-kicker {
+    width: 100%;
+    max-width: 8.5em;
+    margin: 0 auto clamp(16px, 5vw, 28px);
+    text-align: left;
+  }
+
   .hx-tagline {
-    bottom: calc(var(--hx-pad) + 76px);
+    left: var(--hx-pad);
+    bottom: calc(var(--hx-pad) + 38px);
+    max-width: 8.2em;
+    font-size: clamp(24px, 7vw, 34px);
   }
 
   .hx-sub {
     left: var(--hx-pad);
-    right: var(--hx-pad);
-    max-width: none;
+    right: auto;
+    bottom: var(--hx-pad);
+    max-width: 14em;
+    font-size: clamp(13px, 3.8vw, 16px);
   }
 }
