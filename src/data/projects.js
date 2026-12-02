@@ -1,5 +1,6 @@
 import { banproData } from './banpro.js';
 import Banpro from '../assets/banpro/products/banpro.jpg';
+import fodd from '../assets/images/fodderly_logo.jpeg'
 
 export const projects = [
   {
@@ -23,7 +24,7 @@ export const projects = [
   {
     slug: 'project-02',
     no: '02',
-    name: 'NEXT / COLLABORATION',
+    name: 'Fodderly',
     type: 'Reels · Content',
     year: '2026',
     style: 'after',
@@ -32,6 +33,7 @@ export const projects = [
     intro: 'Placeholder card. Add the next collaboration here.',
     brief: 'Placeholder project. Replace this text with the real project brief.',
     image: '/images/p2.avif',
+    image: fodd,
     tags: ['reels'],
     services: ['Reels editing', 'Content'],
     challenge: 'Project details will be added here.',
