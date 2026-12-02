@@ -59,8 +59,7 @@ export default function BanproClosing() {
             <Link className="bp-back-work" to="/work"><ArrowLeft size={16} aria-hidden="true" /> Explore More Work</Link>
           </div>
         </div>
-        <p className="bp-closing-signature">BANPRO × SOCIAL365</p>
-        <span className="bp-closing-mark" aria-hidden="true">S365 <i>×</i> BP</span>
+       
       </div>
     </section>
   );

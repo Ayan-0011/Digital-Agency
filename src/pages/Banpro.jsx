@@ -12,7 +12,6 @@ export default function Banpro() {
       <BanproHero />
       <BanproIntro />
       <ProductCampaign />
-      <CreativeGallery />
       <ReelsShowcase />
       <BanproClosing />
     </article>
