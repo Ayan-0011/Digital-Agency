@@ -1777,25 +1777,199 @@
 }
 
 .not-found {
-    min-height: 65vh;
-    padding: 80px 8.2vw;
+    min-height: 100svh;
+    padding: clamp(18px, 4vw, 56px);
+    display: grid;
+    margin-top: -80px;
+    place-items: center;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    position: relative;
+}
+
+.not-found-main {
+    min-height: 100svh;
+}
+
+.not-found-card {
+    width: min(100%, 1120px);
+    min-height: min(720px, calc(100svh - 2 * clamp(18px, 4vw, 56px)));
+    padding: clamp(24px, 4vw, 54px);
+    border: 1px solid rgba(18, 21, 33, .14);
+    border-radius: 4px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
+    justify-content: space-between;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .24);
+}
+
+.not-found-topline,
+.not-found-bottomline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.not-found-brand {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.08em;
+}
+
+.not-found-brand span {
+    color: var(--orange);
+}
+
+.not-found-status,
+.not-found-code,
+.not-found-bottomline {
+    font: 10px var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.not-found-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+}
+
+.not-found-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 4px rgba(182, 25, 46, .1);
+}
+
+.not-found-content {
+    position: relative;
+    z-index: 1;
+    padding: 70px 0;
+}
+
+.not-found-code {
+    color: var(--orange);
+}
+
+.not-found-code span {
+    color: var(--muted);
+    margin-left: 9px;
 }
 
 .not-found h1 {
-    font-size: clamp(80px, 14vw, 180px);
-    line-height: .78;
-    letter-spacing: -.11em;
-    margin: 35px 0
+    font-size: clamp(76px, 12vw, 154px);
+    line-height: .82;
+    letter-spacing: -.105em;
+    margin: 28px 0 25px;
+    max-width: 760px;
 }
 
 .not-found h1 em {
     font-family: Georgia, serif;
     font-weight: 400;
-    color: var(--orange)
+    color: var(--orange);
+    letter-spacing: -.09em;
+}
+
+.not-found-content > p {
+    max-width: 390px;
+    color: #62677a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 11px;
+    margin-top: 30px;
+}
+
+.not-found-back,
+.not-found-home {
+    min-height: 48px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.not-found-back {
+    background: transparent;
+}
+
+.not-found-back:hover {
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.not-found-home {
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.not-found-home:hover {
+    border-color: var(--orange);
+    background: var(--orange);
+}
+
+.not-found-bottomline {
+    color: var(--muted);
+    font-size: 9px;
+    position: relative;
+    z-index: 1;
+}
+
+.not-found-orbit {
+    width: clamp(210px, 34vw, 460px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(182, 25, 46, .17);
+    border-radius: 50%;
+    position: absolute;
+    right: -9%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: -1;
+}
+
+.not-found-orbit::before,
+.not-found-orbit::after {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border: 1px solid rgba(18, 21, 33, .09);
+    border-radius: 50%;
+}
+
+.not-found-orbit::after {
+    inset: 25%;
+}
+
+.not-found-orbit span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: rgba(182, 25, 46, .07);
+    font-size: clamp(95px, 18vw, 240px);
+    font-weight: 800;
+    letter-spacing: -.12em;
 }
 
 .footer {

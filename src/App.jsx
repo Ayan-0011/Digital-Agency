@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
 import PageTransition from './components/layout/PageTransition.jsx';
@@ -20,14 +20,19 @@ import BackToTopButton from './components/layout/BackToTopButton.jsx';
 
 function AppRoutes() {
   useEffect(() => startSmoothScroll(), []);
+  const { pathname } = useLocation();
+  const knownPaths = ['/', '/work', '/work/banpro', '/work/banbpro', '/services', '/about', '/contact', '/privacy-policy', '/terms'];
+  const isNotFound = !knownPaths.includes(pathname) && !/^\/work\/[^/]+$/.test(pathname);
 
   return <>
-    <PageTransition />
-    <Cursor />
-    <BackToTopButton/>
-    <ScrollProgress/>
-    <Navbar />
-    <main>
+    {!isNotFound && <>
+      <PageTransition />
+      <Cursor />
+      <BackToTopButton/>
+      <ScrollProgress/>
+      <Navbar />
+    </>}
+    <main className={isNotFound ? 'not-found-main' : undefined}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Work />} />
@@ -42,7 +47,7 @@ function AppRoutes() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </main>
-    <Footer />
+    {!isNotFound && <Footer />}
   </>;
 }
 

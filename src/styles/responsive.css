@@ -646,12 +646,40 @@
     }
 
     .not-found {
-        padding: 70px 5vw;
-        min-height: 60vh
+        padding: 14px;
+        min-height: 100svh
+    }
+
+    .not-found-card {
+        min-height: calc(100svh - 28px);
+        padding: 22px 18px;
+    }
+
+    .not-found-content {
+        padding: 55px 0;
     }
 
     .not-found h1 {
-        font-size: clamp(75px, 18vw, 125px)
+        font-size: clamp(64px, 17vw, 110px);
+        margin: 24px 0 18px;
+    }
+
+    .not-found-content > p {
+        font-size: 13px;
+    }
+
+    .not-found-orbit {
+        right: -34%;
+        top: 43%;
+        opacity: .7;
+    }
+
+    .not-found-bottomline {
+        font-size: 8px;
+    }
+
+    .not-found-bottomline span:first-child {
+        max-width: 130px;
     }
 
     .footer {
