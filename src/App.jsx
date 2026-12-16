@@ -17,12 +17,14 @@ import './styles/global.css';
 import Cursor from './components/ui/Cursor.jsx';
 import ScrollProgress from './components/layout/ScrollProgess.jsx';
 import BackToTopButton from './components/layout/BackToTopButton.jsx';
+import { projects } from './data/projects.js';
 
 function AppRoutes() {
   useEffect(() => startSmoothScroll(), []);
   const { pathname } = useLocation();
   const knownPaths = ['/', '/work', '/work/banpro', '/work/banbpro', '/services', '/about', '/contact', '/privacy-policy', '/terms'];
-  const isNotFound = !knownPaths.includes(pathname) && !/^\/work\/[^/]+$/.test(pathname);
+  const isKnownCaseStudy = projects.some(project => pathname === `/work/${project.slug}`);
+  const isNotFound = !knownPaths.includes(pathname) && !isKnownCaseStudy;
 
   return <>
     {!isNotFound && <>

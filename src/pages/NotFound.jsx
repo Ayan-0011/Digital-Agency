@@ -1,9 +1,32 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, House } from 'lucide-react';
 
 export default function NotFound() {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    let robots = document.querySelector('meta[name="robots"]');
+    const createdRobotsTag = !robots;
+
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.name = 'robots';
+      document.head.appendChild(robots);
+    }
+
+    const previousRobotsContent = robots.content;
+    document.title = '404 — Page Not Found | Social365';
+    robots.content = 'noindex, nofollow';
+
+    return () => {
+      document.title = previousTitle;
+      if (createdRobotsTag) robots.remove();
+      else robots.content = previousRobotsContent;
+    };
+  }, []);
 
   return (
     <section className="not-found" aria-labelledby="not-found-title">
