@@ -31,7 +31,7 @@ export default function Home() {
       <CollaborationSection />
 
       {/* <HorizontalScroll /> */}
-      <ToolsSection />
+      {/* <ToolsSection /> */}
 
       <EngagementSection />
       <FaqSection />
