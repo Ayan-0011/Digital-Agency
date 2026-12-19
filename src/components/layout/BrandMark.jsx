@@ -6,12 +6,7 @@ import { dockState, fitWord } from '../../animations/brandGeometry.js';
 import { brand } from '../../config/brand.js';
 import BrandWord from '../ui/BrandWord.jsx';
 
-/**
- * The ONE brand name on the site.
- * - Home: Hero.jsx scrubs this element from the middle of the hero up into the navbar.
- * - Every other page: it simply sits docked in the navbar.
- * It is always a link to "/".
- */
+
 export default function BrandMark({ menuOpen = false }) {
   const ref = useRef(null);
   const { pathname } = useLocation();

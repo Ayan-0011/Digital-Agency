@@ -1721,6 +1721,15 @@
     background-color: var(--paper);
     color: var(--ink);
 }
+
+main:has(> .legal-page) {
+    padding-top: 0;
+}
+
+.legal-page .page-intro {
+    padding-top: clamp(88px, 8vw, 112px);
+}
+
 .legal-layout {
     padding: 20px 8.2vw 130px;
     display: grid;
