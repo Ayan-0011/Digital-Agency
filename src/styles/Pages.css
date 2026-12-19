@@ -800,7 +800,7 @@ main:has(> .ct-panel--solo:first-child) { padding-top: 0; }
 .ct-field textarea:focus { border-color: var(--acid); }
 .ct-field.has-error input,
 .ct-field.has-error select,
-.ct-field.has-error textarea { border-color: #ffc1ac; }
+.ct-field.has-error textarea { border-color: #ff4d5a; }
 
 .ct-field select {
   appearance: none;
@@ -811,7 +811,7 @@ main:has(> .ct-panel--solo:first-child) { padding-top: 0; }
 .ct-field select option { background: var(--paper); color: var(--ink); }
 
 .ct-error { display: block; margin-top: 6px; color: #b6192e; font-size: 12px; line-height: 1.4; }
-.pg-surface--ink .ct-error { color: #ffc1ac; }
+.pg-surface--ink .ct-error { color: #ff4d5a; }
 
 .ct-alert { margin: 0; padding: 14px 16px; border: 1px solid #ffc1ac; border-radius: 8px; color: #ffc1ac; font-size: 13px; line-height: 1.5; }
 .ct-alert a { text-decoration: underline; }

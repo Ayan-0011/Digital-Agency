@@ -15,7 +15,9 @@ const RULES = {
   full: {
     name: { required: true, label: 'your name' },
     email: { required: true, email: true, label: 'your email' },
+    company: { required: true, label: 'your company' },
     service: { required: true, label: 'the service you are interested in' },
+    budget: { required: true, label: 'your project budget' },
     timeline: { required: true, label: 'a rough timeline' },
     message: { required: true, min: 20, label: 'a few words about the project' },
   },
@@ -82,6 +84,7 @@ export default function ContactForm({ variant = 'compact' }) {
     name,
     value: values[name],
     onChange: update,
+    required: rules[name]?.required || undefined,
     'aria-invalid': errors[name] ? 'true' : undefined,
     'aria-describedby': errors[name] ? `${uid}-${name}-err` : undefined,
   });
@@ -137,7 +140,7 @@ export default function ContactForm({ variant = 'compact' }) {
         {field('email', '02 — Email address', <input {...aria('email')} type="email" placeholder="you@somewhere.com" autoComplete="email" />)}
       </div>
       <div className="ct-row">
-        {field('company', '03 — Company (optional)', <input {...aria('company')} placeholder="Where do you work?" autoComplete="organization" />)}
+        {field('company', '03 — Company', <input {...aria('company')} placeholder="Where do you work?" autoComplete="organization" />)}
         {field('service', '04 — Service interested in', (
           <select {...aria('service')}>
             <option value="">Choose one</option>
@@ -147,7 +150,7 @@ export default function ContactForm({ variant = 'compact' }) {
         ))}
       </div>
       <div className="ct-row">
-        {field('budget', '05 — Project budget (optional)', <input {...aria('budget')} placeholder="A range, or “still figuring it out”" />)}
+        {field('budget', '05 — Project budget', <input {...aria('budget')} placeholder="A range, or “still figuring it out”" />)}
         {field('timeline', '06 — Project timeline', (
           <select {...aria('timeline')}>
             <option value="">Choose one</option>
