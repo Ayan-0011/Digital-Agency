@@ -226,7 +226,7 @@ body.has-hero main {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url('../assets/images/bg%20logo.jpeg');
+  background-image: url('/images/hero-bg.webp');
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -478,3 +478,6 @@ html.has-cursor select {
     font-size: clamp(13px, 3.8vw, 16px);
   }
 }
+
+/* Route-level code-split fallback; does not affect the homepage layout. */
+.route-loading { min-height: 40vh; background: var(--ink, #121521); }

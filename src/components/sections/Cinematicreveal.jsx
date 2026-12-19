@@ -120,11 +120,10 @@ export default function CinematicReveal() {
             ref={video}
             className="cine-video"
             src={VIDEO_SRC}
-            autoPlay
             loop
             muted
             playsInline
-            preload="auto"
+            preload="none"
             aria-hidden="true"
             tabIndex={-1}
           />
@@ -144,7 +143,7 @@ export default function CinematicReveal() {
               key={card.src}
               style={{ '--l': `${card.l}%`, '--w': card.w, '--ml': `${card.ml}%`, '--r': `${card.r}%`, '--mr': `${card.mr}%`, '--mw': card.mw, '--rt': `${card.rt}%` }}
             >
-              <img src={card.src} alt={card.alt} width="350" height="540" loading="eager" decoding="async" draggable="false" />
+              <img src={card.src} alt={card.alt} width="350" height="540" loading="lazy" decoding="async" draggable="false" />
             </figure>
           ))}
         </div>
