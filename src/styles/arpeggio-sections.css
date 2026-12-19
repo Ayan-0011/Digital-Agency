@@ -1606,6 +1606,7 @@
 .footer-bottom a {
   color: #9ca4bc;
   transition: color 0.3s;
+  font-size: 12px;
 }
 
 .footer-bottom a:hover {

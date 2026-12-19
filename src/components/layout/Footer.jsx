@@ -134,9 +134,9 @@ export default function Footer() {
             const isGrad = i >= SPLIT;
             const isI = char === 'i';
             return (
-              <span className="fg-char" key={i}>
+              <span className={`fg-char${isGrad && i > SPLIT ? ' fg-char--digit-gap' : ''}`} key={i}>
                 <span
-                  className={isGrad ? 'fg-grad' : 'fg-solid'}
+                  className={isGrad ? `fg-grad${i === SPLIT ? ' fg-grad-start' : ''}` : 'fg-solid'}
                   style={isGrad ? { '--i': i - SPLIT, '--n': GRAD_COUNT } : undefined}
                 >
                   {isI ? 'ı' : char}
@@ -149,12 +149,12 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>© {brand.year} {brand.name.toUpperCase()} — {brand.positioning.toUpperCase()}</span>
-        <span>{brand.philosophy.toUpperCase()}</span>
         <div>
           <Link to="/privacy-policy">PRIVACY</Link>
           <Link to="/terms">TERMS</Link>
         </div>
+        <span>{brand.philosophy.toUpperCase()}</span>
+        <span>© {brand.year} {brand.name.toUpperCase()} — {brand.positioning.toUpperCase()}</span>
       </div>
     </footer>
   );
