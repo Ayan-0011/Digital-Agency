@@ -1,11 +1,16 @@
 import { brand } from '../config/brand.js';
+import emailjs from '@emailjs/browser';
 
-// Optional: set VITE_CONTACT_ENDPOINT (e.g. a Formspree / Basin / custom API URL) in .env to send the form
-// to a real service. It receives a JSON POST. Without it, the form opens the visitor's email app with the
-// message pre-filled — nothing is sent until they press send there, and the UI says so.
+// EmailJS public configuration is safe to use in the browser; delivery is controlled by the EmailJS template.
+const EMAILJS_SERVICE_ID = import.meta.env?.VITE_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = import.meta.env?.VITE_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = import.meta.env?.VITE_EMAILJS_PUBLIC_KEY;
+const HAS_EMAILJS = Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY);
+
+// Optional custom endpoint fallback. Without either provider, open a pre-filled email draft.
 const ENDPOINT = import.meta.env?.VITE_CONTACT_ENDPOINT;
 
-export const submitMode = ENDPOINT ? 'endpoint' : 'mailto';
+export const submitMode = HAS_EMAILJS ? 'emailjs' : ENDPOINT ? 'endpoint' : 'mailto';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -43,6 +48,36 @@ function buildMailto(values) {
 
 /** Resolves with { mode } on success; rejects (with a readable message) when the request fails. */
 export async function sendInquiry(values) {
+  if (HAS_EMAILJS) {
+    const name = values.name.trim();
+    const email = values.email.trim();
+    const message = values.message.trim();
+    const templateParams = {
+      to_email: brand.email,
+      subject: `New project enquiry from ${name}`,
+      from_name: name,
+      from_email: email,
+      reply_to: email,
+      name,
+      email,
+      company: values.company?.trim() || 'Not provided',
+      service: values.service?.trim() || 'Not provided',
+      budget: values.budget?.trim() || 'Not provided',
+      timeline: values.timeline?.trim() || 'Not provided',
+      message,
+      project: message,
+    };
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      });
+    } catch {
+      throw new Error('We couldn’t send your message just now. Please try again or email us directly.');
+    }
+    return { mode: 'emailjs' };
+  }
+
   if (ENDPOINT) {
     let response;
     try {

@@ -61,7 +61,7 @@ export default function ContactForm({ variant = 'compact' }) {
     setFailure('');
     try {
       const { mode } = await sendInquiry(values);
-      setStatus(mode === 'endpoint' ? 'sent' : 'opened');
+      setStatus(mode === 'mailto' ? 'opened' : 'sent');
     } catch (error) {
       setFailure(error.message);
       setStatus('error');
